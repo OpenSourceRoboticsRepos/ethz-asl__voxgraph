@@ -4,23 +4,23 @@ year: 2020
 repo: ethz-asl__voxgraph
 url: https://github.com/ethz-asl/voxgraph
 commit: bd802b5
-paper: Voxgraph: Globally Consistent, Volumetric Mapping Using Signed Distance Function Submaps
+paper: "Voxgraph: Globally Consistent, Volumetric Mapping Using Signed Distance Function Submaps"
 languages: C++ (Python only for a Jacobian helper script)
 ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/entrypoint.sh, docker/run_demo.sh, docker/drift_odom.py, docker/eval_traj.py, docker/cow_and_lady_voxgraph.launch, docker/voxgraph_cow_and_lady.yaml, docker/unindex_bag.py
 base_image: ros:noetic-ros-base-focal
-gpu_required: no
+gpu_required: "no"
 data: downloaded first 1.5 GB (HTTP range) of the ETH Cow-and-Lady RGB-D data.bag (41 s, 906 clouds, Vicon ground truth), reused from the voxblox replication; the paper's ARCHE demo bag is offline
 demo: voxgraph_mapping_node on Cow-and-Lady with a synthetic linearly drifting odometry (0.03/0.02 m/s, 0.002 rad/s) derived from Vicon; 5 s submaps, SDF registration + odometry constraints, Ceres optimization per submap; finish_map, pose history, mesh; position ATE odometry vs voxgraph vs Vicon
 run_command: docker build --progress=plain --build-arg JOBS=3 -t osrr/ethz-asl__voxgraph:demo . && docker run --rm --name osrr_voxgraph -e ROS_MASTER_PORT=11482 -v /data/ecervera/replication_scratch/ethz-asl__voxgraph/data:/data -v /data/ecervera/replication_scratch/ethz-asl__voxblox/data/work:/data/work:ro osrr/ethz-asl__voxgraph:demo
 result: partial
-result_detail: Cow-and-Lady 41 s (ARCHE bag offline): 9 submaps, 76 residual blocks (8 odometry + 68 registration), 10 optimizations at 10 ms mean / 30 ms max; ATE vs Vicon drifting odom 0.925 m raw / 0.355 m posyaw-aligned -> voxgraph 0.144 / 0.078 m (final error 1.72 -> 0.16 m); mesh 37k vertices
+result_detail: "Cow-and-Lady 41 s (ARCHE bag offline): 9 submaps, 76 residual blocks (8 odometry + 68 registration), 10 optimizations at 10 ms mean / 30 ms max; ATE vs Vicon drifting odom 0.925 m raw / 0.355 m posyaw-aligned -> voxgraph 0.144 / 0.078 m (final error 1.72 -> 0.16 m); mesh 37k vertices"
 fixes: ARCHE dataset host robotics.ethz.ch/~asl-datasets no longer answers -> Cow-and-Lady (ETH Research Collection) + synthetic drifting odometry from Vicon; Vicon->camera calibration taken un-inverted from voxblox cow_and_lady.yaml (inverting it made the registration pull the map 0.8 m off); voxblox rosinstall deps without numpy_eigen/catkin_boost_python_buildtool/catkin_grpc; ceres_catkin/suitesparse built from upstream rosinstall without changes
 image_size: 4.52 GB
 build_minutes: 7
 work_minutes: 50
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
