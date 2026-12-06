@@ -1,0 +1,57 @@
+# voxgraph_mapper.yaml (upstream ARCHE config) adapted to the Cow-and-Lady RGB-D bag:
+# frames of the drifting-odometry TF tree, Vicon->camera calibration, RGB-D voxel size.
+verbose: true
+debug: false
+auto_pause_rosbag: false
+
+submap_creation_interval: 5
+subscriber_queue_length: 100
+
+input_odom_frame: "odom"
+input_base_link_frame: "base_drift"
+output_mission_frame: "mission"
+output_odom_frame: "odom_vg"
+output_base_link_frame: "base_vg"
+output_sensor_frame: "sensor_voxgraph"
+
+# Vicon marker body (B) -> depth camera (C). voxblox's cow_and_lady.yaml gives T_B_D with
+# invert_T_B_D: true and applies T_G_C = T_G_D * T_B_D^-1 (transformer.cc), so T_vicon_cam is the
+# matrix as written there:
+T_base_link_sensor:
+- [ 0.971048, -0.120915,  0.206023, 0.00114049]
+- [ 0.15701,   0.973037, -0.168959, 0.0450936]
+- [-0.180038,  0.196415,  0.96385,  0.0430765]
+- [ 0.0,       0.0,       0.0,      1.0]
+
+tsdf_voxel_size: 0.10
+tsdf_integrator:
+  truncation_distance: 0.30
+  max_ray_length_m: 5.0
+  use_const_weight: true
+  use_weight_dropoff: true
+  use_sparsity_compensation_factor: true
+  sparsity_compensation_factor: 20.0
+
+measurements:
+  submap_registration:
+    enabled: true
+    sampling_ratio: 0.05
+    registration_method: "explicit_to_implicit"
+    information_matrix:
+      x_x:     1.0
+      y_y:     1.0
+      z_z:     1.0
+      yaw_yaw: 1.0
+  odometry:
+    enabled: true
+    information_matrix:
+      x_x:     1.0
+      y_y:     1.0
+      z_z:     2500.0
+      yaw_yaw: 2500.0
+  height:
+    enabled: false
+    information_zz: 2500.0
+
+mesh_min_weight: 2.0
+mesh_use_color: false

@@ -1,0 +1,17 @@
+<launch>
+  <!-- Headless voxgraph on Cow-and-Lady with a drifting odometry
+       (docker/drift_odom.py and the bag are started by run_demo.sh). -->
+  <arg name="config" default="/voxgraph_docker/voxgraph_cow_and_lady.yaml"/>
+  <arg name="submap_interval" default="5"/>
+  <arg name="voxel_size" default="0.10"/>
+  <param name="use_sim_time" value="true"/>
+
+
+  <node name="voxgraph_mapper" pkg="voxgraph" type="voxgraph_mapping_node" output="screen" required="true">
+    <rosparam file="$(arg config)"/>
+    <param name="submap_creation_interval" value="$(arg submap_interval)"/>
+    <param name="tsdf_voxel_size" value="$(arg voxel_size)"/>
+    <param name="tsdf_integrator/truncation_distance" value="$(eval 3.0 * float(arg('voxel_size')))"/>
+    <param name="pointcloud_topic" value="/camera/depth_registered/points"/>
+  </node>
+</launch>
