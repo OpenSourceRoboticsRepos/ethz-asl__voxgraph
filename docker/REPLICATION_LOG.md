@@ -125,7 +125,8 @@ Comparison with the paper:
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2020/repos/ethz-asl__voxgraph
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ethz-asl__voxgraph.git
+cd ethz-asl__voxgraph
 docker build --progress=plain --build-arg JOBS=3 -t osrr/ethz-asl__voxgraph:demo .
 # with the voxblox replication's decompressed bag cached (otherwise omit the second -v: the bag is downloaded, ~1.5 GB, and decompressed to ~8.9 GB)
 docker run --rm --name osrr_voxgraph -e ROS_MASTER_PORT=11482 \
